@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <title>Gallery - Online shopping</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Amatic+SC:400,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/animate.css' %}">
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/magnific-popup.css' %}">
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/aos.css' %}">
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/ionicons.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/jquery.timepicker.css' %}">
+
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/style.css' %}">
+  </head>
+  <body class="goto-here">
+<!--			<div class="py-1" style="background-color: black;">-->
+<!--    	<div class="container">-->
+<!--    		<div class="row no-gutters d-flex align-items-start align-items-center px-md-0">-->
+<!--	    		<div class="col-lg-12 d-block">-->
+<!--		    		<div class="row d-flex">-->
+<!--		    			<div class="col-md pr-4 d-flex topper align-items-center">-->
+<!--					    	<div class="icon mr-2 d-flex justify-content-center align-items-center"><span class="icon-phone2"></span></div>-->
+<!--						    <span class="text">+91 9845 6732 42</span>-->
+<!--					    </div>-->
+<!--					    <div class="col-md pr-4 d-flex topper align-items-center">-->
+<!--					    	<div class="icon mr-2 d-flex justify-content-center align-items-center"><span class="icon-paper-plane"></span></div>-->
+<!--						    <span class="text">youremail@email.com</span>-->
+<!--					    </div>-->
+<!--					    <div class="col-md-5 pr-4 d-flex topper align-items-center text-lg-right">-->
+<!--						    <span class="text">3-5 Business days delivery &amp; Free Returns</span>-->
+
+<!--					    </div>-->
+<!--				    </div>-->
+<!--			    </div>-->
+<!--		    </div>-->
+<!--		  </div>-->
+<!--    </div>-->
+    <nav class="navbar navbar-expand-lg navbar-primary ftco_navbar bg-dark ftco-navbar-dark" id="ftco-navbar">
+	    <div class="container">
+	      <a class="navbar-brand text-info" href="{% url 'home_page' %}">Gallery</a>
+	      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+	        <span class="oi oi-menu"></span> Menu
+	      </button>
+
+	      <div class="collapse navbar-collapse" id="ftco-nav">
+	        <ul class="navbar-nav ml-auto">
+	          <li class="nav-item active"><a href="{% url 'home_page' %}" class="nav-link text-info">Home</a></li>
+				<li class="nav-item"><a href="{% url 'about_page' %}" class="nav-link text-info">About</a></li>
+	          <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle text-info" href="#" id="dropdown04" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Categories</a>
+              <div class="dropdown-menu bg-dark" aria-labelledby="dropdown04">
+				   {% for i in cat %}
+              	<a class="dropdown-item text-info"  href="{% url 'product_page' catname=i.CategoryName %}">{{i.CategoryName}}</a>
+				  {% endfor %}
+
+              </div>
+            </li>
+				<li class="nav-item dropdown">
+					{% if request.session.UserName %}
+	          <li class="nav-item"><a href="{% url 'UserLogout' %}" class="nav-link text-info">Welcome {{request.session.UserName}} / Logout</a></li>
+                {% else %}
+	          <li class="nav-item"><a href="{% url 'userloginpage' %}" class="nav-link text-info">Register / Login</a></li>
+                {% endif %}
+				</li>
+				 <li class="nav-item"><a href="{% url 'adminlogin_page' %}" class="nav-link text-info">Admin</a></li>
+	          <li class="nav-item"><a href="{% url 'contact_page' %}" class="nav-link text-info">Contact</a></li>
+	          <li class="nav-item cta cta-colored"><a href="{% url 'cart_page' %}" class="nav-link text-info">Cart</a></li>
+
+	        </ul>
+	      </div>
+	    </div>
+	  </nav>
+    <!-- END nav -->
+
+    <div>
+       <form class="input" method="post" action="{% url 'save_payment' %}" name="myform" onsubmit="return myfunction()">
+           {% csrf_token%}
+           <div style="text-align: center;">
+               <h1 class="text-info" style="font-family: 'Times New Roman'; margin-top:50px;">Payment</h1><br><br>
+<div class="hhh"><br><br>
+               <label class="text-dark">Username : </label>
+               <input type="text" placeholder="User Name" name="uname" value="{{request.session.UserName}}" class="bg-dark text-white" readonly>
+                <label class="text-dark">Productname : </label>
+               <input type="text" placeholder="Product Name" class="bg-dark text-white" name="pname" value="{{data.Product_Name}}" readonly>
+               <label class="text-dark">Size : </label>
+               <input type="text" placeholder="Size" class="bg-dark text-white" name="sz" value="{{data.Size}}" readonly><br><br>
+                <label class="text-dark">Totalprice : </label>
+               <input type="text" placeholder="Total Price" class="bg-dark text-white" name="totalpri" value="{{data.TotalPrice}}" readonly><br><br>
+
+                 <label class="text-dark">Card Number : </label>
+               <input type="text" placeholder="1234-5678-1234-5678" name="cardno" class="bg-dark text-white" minlength="16" maxlength="16">
+               <label class="text-dark">Cardholder Name : </label>
+               <input type="text" placeholder="Cardholder Name" name="cardname" class="bg-dark text-white"><br><br>
+
+                <label class="text-dark"> Address : </label>
+               <input type="text" placeholder="Billing Address" name="add" class="bg-dark text-white">
+                 <label class="text-dark">Mobile Number : </label>
+               <input type="text" placeholder="+91 1234 5678 90" minlength="10" maxlength="10" name="mob" class="bg-dark text-white"><br><br>
+
+               <label class="text-dark">Cvc  : </label>
+               <input type="password" placeholder="Cvc"  name="cvc" class="bg-dark text-white" minlength="3" maxlength="3">
+                <label class="text-dark">Expiration Date  : </label>
+               <input type="text" placeholder="MM/YYYY" name="date" class="bg-dark text-white" minlength="6" maxlength="6"><br><br>
+               <input type="submit" value="Pay" class="hh hh-outline-info"><br><br>
+    </div><br><br>
+
+           </div>
+       </form>
+        <style>
+            input, select {
+            width: 20%;
+            border: 3px solid #ccc;
+            border-radius: 8px;
+             padding: 12px 20px;
+            }
+            .hhh{
+            background-image: url({% static 'homestyle/images/paint.jpg.jpg' %});
+            background-size: 4900px;
+            margin-left:70px;
+            margin-right:70px;
+            }
+            .hh{
+           border: none;
+            background-color: #008CBA;
+            color: white;
+            }
+
+
+        </style>
+        <script>
+				function myfunction(){
+				x = document.myform.cardno.value
+				if(x==null || x==""){
+				alert("Card Number can't be blank")
+				return false;
+				}
+				y = document.myform.cardname.value
+				if(y==null || y==""){
+				alert("Card Name can't be blank")
+				return false;
+				}
+				z = document.myform.add.value
+				if(z==null || z==""){
+				alert("Billing Address can't be blank")
+				return false;
+				}
+				u = document.myform.mob.value
+				if(u==null || u==""){
+				alert("Mobile Number can't be blank")
+				return false;
+				}
+				w = document.myform.cvc.value
+				if(w==null || w==""){
+				alert("CVC can't be blank")
+				return false;
+				}
+				v = document.myform.date.value
+				if(v==null || v==""){
+				alert("Expiration Date can't be blank")
+				return false;
+				}
+				}
+			</script>
+        <style>
+    *,
+*:before,
+*:after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', Helvetica, Arial, sans-serif;
+    background: white;
+    background-image: url({% static 'homestyle/images/paint.jpg.jpg' %});
+    background-size: 1500px;
+}
+
+</style>
+
+    </div>
+
+
+
+  <!-- loader -->
+  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+
+
+  <script src="{% static 'homestyle/js/jquery.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery-migrate-3.0.1.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/popper.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery.easing.1.3.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery.waypoints.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery.stellar.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/owl.carousel.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery.magnific-popup.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/aos.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery.animateNumber.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/bootstrap-datepicker.js' %}"></script>
+  <script src="{% static 'homestyle/js/scrollax.min.js' %}"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+  <script src="{% static 'homestyle/js/google-map.js' %}"></script>
+  <script src="{% static 'homestyle/js/main.js' %}"></script>
+
+
+
+   <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% if messages %}
+    {% for i in messages %}
+        {% if i.tags == 'warning' %}
+            <script>
+                swal('{{i}}', '', 'warning')
+            </script>
+        {% elif i.tags == 'error' %}
+            <script>
+                swal('{{i}}', '', 'error')
+            </script>
+        {% elif i.tags == 'success' %}
+            <script>
+                swal('{{i}}', '', 'success')
+            </script>
+        {% else %}
+            <script>
+                swal('{{i}}', '', 'info')
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+  </body>
+</html>

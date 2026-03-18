@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{% extends 'index.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form method="post" action="{% url 'update_product' p_id=pro.id %}" enctype="multipart/form-data">
+    {% csrf_token %}
+     <div class="card-body">
+                  <h4 class="card-title">Edit Product</h4>
+                  <form class="forms-sample">
+                      <div  class="form-group">
+                        <label>Category Name</label>
+                    <select class="js-example-basic-single w-100 select2-hidden-accessible form-control" name="name" tabindex="-1" aria-hidden="true" >
+                        <option>{{pro.CategoryName}}</option>
+                        {% for i in cat%}
+                        <option>{{i.CategoryName}}</option>
+                        {% endfor %}
+                    </select>
+                    </div>
+                       <div class="form-group">
+                      <label for="exampleInputName1">Product Name</label>
+                      <input type="text" class="form-control" id="exampleInputName1" placeholder="Product Name" name="pname" value="{{pro.ProductName}}">
+                    </div>
+                    <div class="form-group">
+                      <label for="exampleInputName1">Price</label>
+                      <input type="text" class="form-control" id="exampleInputName1" placeholder="Price" name="price" value="{{pro.Price}}">
+                    </div>
+                      <div class="form-group">
+                      <label for="exampleTextarea1">Description</label>
+                      <textarea class="form-control" id="exampleTextarea1" rows="4" placeholder="Description" name="desc">{{pro.Description}}</textarea>
+                    </div>
+                      <div class="form-group">
+                          <img src="{{pro.Image.url}}" width="100px" height="100px">
+                      </div>
+                    <div class="form-group">
+                                 <label for="formFile" class="form-label">Upload image</label>
+                                <input class="form-control file-upload--browse btn btn-info mr-2" type="file" id="formFile" name="image">
+                            </div>
+                    <button type="submit" class="btn btn-info mr-2">Submit</button>
+                    <button class="btn btn-inverse-info">Cancel</button>
+                  </form>
+                </div>
+</form>
+
+
+
+</body>
+</html>
+{% endblock %}

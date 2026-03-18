@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <title>Gallery - Online shopping</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Amatic+SC:400,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/animate.css' %}">
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/magnific-popup.css' %}">
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/aos.css' %}">
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/ionicons.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/jquery.timepicker.css' %}">
+
+
+    <link rel="stylesheet" href="{% static 'homestyle/css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'homestyle/css/style.css' %}">
+  </head>
+  <body class="goto-here">
+<!--			<div class="py-1" style="background-color: black;">-->
+<!--    	<div class="container">-->
+<!--    		<div class="row no-gutters d-flex align-items-start align-items-center px-md-0">-->
+<!--	    		<div class="col-lg-12 d-block">-->
+<!--		    		<div class="row d-flex">-->
+<!--		    			<div class="col-md pr-4 d-flex topper align-items-center">-->
+<!--					    	<div class="icon mr-2 d-flex justify-content-center align-items-center"><span class="icon-phone2"></span></div>-->
+<!--						    <span class="text">+91 9845 6732 42</span>-->
+<!--					    </div>-->
+<!--					    <div class="col-md pr-4 d-flex topper align-items-center">-->
+<!--					    	<div class="icon mr-2 d-flex justify-content-center align-items-center"><span class="icon-paper-plane"></span></div>-->
+<!--						    <span class="text">youremail@email.com</span>-->
+<!--					    </div>-->
+<!--					    <div class="col-md-5 pr-4 d-flex topper align-items-center text-lg-right">-->
+<!--						    <span class="text">3-5 Business days delivery &amp; Free Returns</span>-->
+
+<!--					    </div>-->
+<!--				    </div>-->
+<!--			    </div>-->
+<!--		    </div>-->
+<!--		  </div>-->
+<!--    </div>-->
+   <nav class="navbar navbar-expand-lg navbar-primary ftco_navbar bg-dark ftco-navbar-dark" id="ftco-navbar">
+	    <div class="container">
+	      <a class="navbar-brand text-info" href="{% url 'home_page' %}">Gallery</a>
+	      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+	        <span class="oi oi-menu"></span> Menu
+	      </button>
+
+	      <div class="collapse navbar-collapse" id="ftco-nav">
+	        <ul class="navbar-nav ml-auto">
+	          <li class="nav-item active"><a href="{% url 'home_page' %}" class="nav-link text-info">Home</a></li>
+				<li class="nav-item"><a href="{% url 'about_page' %}" class="nav-link text-info">About</a></li>
+	          <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle text-info" href="#" id="dropdown04" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Categories</a>
+              <div class="dropdown-menu bg-dark" aria-labelledby="dropdown04">
+				   {% for i in cat %}
+              	<a class="dropdown-item text-info"  href="{% url 'product_page' catname=i.CategoryName %}">{{i.CategoryName}}</a>
+				  {% endfor %}
+
+              </div>
+            </li>
+				<li class="nav-item dropdown">
+					{% if request.session.UserName %}
+	          <li class="nav-item"><a href="{% url 'UserLogout' %}" class="nav-link text-info">Welcome {{request.session.UserName}} / Logout</a></li>
+                {% else %}
+	          <li class="nav-item"><a href="{% url 'userloginpage' %}" class="nav-link text-info">Register / Login</a></li>
+                {% endif %}
+				</li>
+				 <li class="nav-item"><a href="{% url 'adminlogin_page' %}" class="nav-link text-info">Admin</a></li>
+	          <li class="nav-item"><a href="{% url 'contact_page' %}" class="nav-link text-info">Contact</a></li>
+	          <li class="nav-item cta cta-colored"><a href="{% url 'cart_page' %}" class="nav-link text-info">Cart</a></li>
+
+	        </ul>
+	      </div>
+	    </div>
+	  </nav>
+    <!-- END nav -->
+
+    <div class="hero-wrap hero-bread" style="background-image: url('{% static 'homestyle/images/paint.jpg.jpg' %}'); height: 490px;">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a class="text-info" href="index.html">Home</a></span> <span class="text-info">About us</span></p>
+            <h1 class="mb-0 bread text-info">About us</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="ftco-section ftco-no-pb ftco-no-pt bg-light">
+			<div class="container">
+				<div class="row ">
+					<div class="col-md-3 p-md-3 img img-2 d-flex justify-content-center align-items-center" >
+<!--						<a href="" class="icon popup-vimeo d-flex justify-content-center align-items-center">-->
+<!--							<span class="icon-play"></span>-->
+<!--						</a>-->
+					</div>
+					<div class="col-md-7 py-5 wrap-about pb-md-5 ftco-animate">
+	          <div class="heading-section-bold mb-4 mt-md-5">
+	          	<div class="ml-md-0 ">
+		            <h2 class="mb-4 text-info">Welcome to Art</h2>
+	            </div>
+	          </div>
+	          <div class="pb-md-5">
+	          	<p>Online Art Gallery welcomes all its artists, art-lovers, art students and artists’ communities from all
+					around the world.  Online Art Gallery is created to conducts monthly & yearly themed base online
+					Art exhibitions, Art Competitions & Art contests. Online Art Gallery will also promote & feature
+					artists here on a large professional level. However, we are providing global opportunities for new,
+					emerging and established artists.</p>
+							<p>Online Art Gallery is powered & conducted by Bundelkhand Art Society. Through the Online Art
+								Gallery, Bundelkhand Art Society will manage its all online promotional events.</p>
+				  <p>Bundelkhand Art Society is an emerging art organization established in May 2017.
+					  Particularly, Bundelkhand Art Society aims to work for all types of fine arts & art
+					  communities. In short, we wish to develop, empower, encourage, and promote all
+					  types of Fine Arts & Artists’ Communities at a global level.</p>
+				  <p>We have a range of reach with the people. We are well connected with gallery owners, art colleges,
+					  art organizations, corporate, art representatives, and art collectors.</p>
+				  <p>The Copyright of artworks displayed here belongs to the respective artist. No reproduction of
+					  artwork may be created without the artist’s written permission.</p>
+<!--							<p><a href="#" class="btn btn-primary">Shop now</a></p>-->
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+ <footer class="ftco-footer ftco-section bg-info">
+      <div class="container">
+      	<div class="row">
+      		<div class="mouse">
+						<a href="#" class="mouse-icon bg-info">
+							<div class="mouse-wheel"><span class="ion-ios-arrow-up"></span></div>
+						</a>
+					</div>
+      	</div>
+        <div class="row mb-5">
+          <div class="col-md">
+            <div class="ftco-footer-widget mb-4 ">
+              <h2 class="ftco-heading-2">Gallery</h2>
+              <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
+              <ul class="ftco-footer-social list-unstyled float-md-left float-lft mt-5">
+                <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
+                <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
+                <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md">
+            <div class="ftco-footer-widget mb-4 ml-md-5">
+              <h2 class="ftco-heading-2">Menu</h2>
+              <ul class="list-unstyled">
+                <li><a href="#" class="py-2 d-block">Shop</a></li>
+                <li><a href="#" class="py-2 d-block">About</a></li>
+                <li><a href="#" class="py-2 d-block">Journal</a></li>
+                <li><a href="#" class="py-2 d-block">Contact Us</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-4">
+             <div class="ftco-footer-widget mb-4">
+              <h2 class="ftco-heading-2">Help</h2>
+              <div class="d-flex">
+	              <ul class="list-unstyled mr-l-5 pr-l-3 mr-4">
+	                <li><a href="#" class="py-2 d-block">Shipping Information</a></li>
+	                <li><a href="#" class="py-2 d-block">Returns &amp; Exchange</a></li>
+	                <li><a href="#" class="py-2 d-block">Terms &amp; Conditions</a></li>
+	                <li><a href="#" class="py-2 d-block">Privacy Policy</a></li>
+	              </ul>
+	              <ul class="list-unstyled">
+	                <li><a href="#" class="py-2 d-block">FAQs</a></li>
+	                <li><a href="#" class="py-2 d-block">Contact</a></li>
+	              </ul>
+	            </div>
+            </div>
+          </div>
+          <div class="col-md">
+            <div class="ftco-footer-widget mb-4">
+            	<h2 class="ftco-heading-2">Have a Questions?</h2>
+            	<div class="block-23 mb-3">
+	              <ul>
+	                <li><span class="icon icon-map-marker"></span><span class="text">203 Fake St. Mountain View, San Francisco, California, USA</span></li>
+	                <li><a href="#"><span class="icon icon-phone"></span><span class="text">+2 392 3929 210</span></a></li>
+	                <li><a href="#"><span class="icon icon-envelope"></span><span class="text">info@yourdomain.com</span></a></li>
+	              </ul>
+	            </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12 text-center">
+
+            <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+						  Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart color-danger" aria-hidden="true"></i> by <a href="{% url 'home_page' %}" class="text-info" target="_blank">Colorlib</a>
+						  <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+						</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+  <!-- loader -->
+  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+
+
+  <script src="{% static 'homestyle/js/jquery.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery-migrate-3.0.1.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/popper.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery.easing.1.3.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery.waypoints.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery.stellar.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/owl.carousel.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery.magnific-popup.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/aos.js' %}"></script>
+  <script src="{% static 'homestyle/js/jquery.animateNumber.min.js' %}"></script>
+  <script src="{% static 'homestyle/js/bootstrap-datepicker.js' %}"></script>
+  <script src="{% static 'homestyle/js/scrollax.min.js' %}"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+  <script src="{% static 'homestyle/js/google-map.js' %}"></script>
+  <script src="{% static 'homestyle/js/main.js' %}"></script>
+
+  </body>
+</html>

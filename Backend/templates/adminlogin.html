@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Admin</title>
+  <!-- base:css -->
+  <link rel="stylesheet" href="{% static 'adminstyle/vendors/typicons/typicons.css' %}">
+  <link rel="stylesheet" href="{% static 'adminstyle/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- plugin css for this page -->
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'adminstyle/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% static 'adminstyle/images/favicon.png' %}" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-primary ftco_navbar bg-dark ftco-navbar-dark" id="ftco-navbar">
+	    <div class="container">
+	      <a class="navbar-brand text-info" href="{% url 'home_page' %}">Gallery</a>
+	      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+	        <span class="oi oi-menu"></span> Menu
+	      </button>
+
+	      <div class="collapse navbar-collapse" id="ftco-nav">
+	        <ul class="navbar-nav ml-auto">
+	          <li class="nav-item active"><a href="{% url 'home_page' %}" class="nav-link text-info">Home</a></li>
+				<li class="nav-item"><a href="{% url 'about_page' %}" class="nav-link text-info">About</a></li>
+	          <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle text-info" href="#" id="dropdown04" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Categories</a>
+              <div class="dropdown-menu bg-dark" aria-labelledby="dropdown04">
+				   {% for i in cat %}
+              	<a class="dropdown-item text-info"  href="{% url 'product_page' catname=i.CategoryName %}">{{i.CategoryName}}</a>
+				  {% endfor %}
+
+              </div>
+            </li>
+				<li class="nav-item dropdown">
+					{% if request.session.UserName %}
+	          <li class="nav-item"><a href="{% url 'UserLogout' %}" class="nav-link text-info">Welcome {{request.session.UserName}} / Logout</a></li>
+                {% else %}
+	          <li class="nav-item"><a href="{% url 'userloginpage' %}" class="nav-link text-info">Register / Login</a></li>
+                {% endif %}
+				</li>
+				 <li class="nav-item"><a href="{% url 'adminlogin_page' %}" class="nav-link text-info">Admin</a></li>
+	          <li class="nav-item"><a href="{% url 'contact_page' %}" class="nav-link text-info">Contact</a></li>
+	          <li class="nav-item cta cta-colored"><a href="{% url 'cart_page' %}" class="nav-link text-info">Cart</a></li>
+
+	        </ul>
+	      </div>
+	    </div>
+	  </nav>
+  <div class="container-scroller">
+    <div style="margin-top:100px;">
+      <div class="content-wrapper d-flex align-items-center auth px-0 ">
+        <div class="row w-100 mx-0">
+          <div class="col-lg-4 mx-auto">
+            <div class="auth-form-info text-left py-5 px-4 px-sm-5" style="background-image: url({% static 'homestyle/images/paint.jpg.jpg' %});">
+<!--              <div class="brand-logo">-->
+<!--                <img src="{% static 'adminstyle//images/logo-dark.svg' %}" alt="logo">-->
+<!--              </div>-->
+                <h3>Welcome Admin</h3>
+<!--              <h4>Hello! let's get started</h4>-->
+<!--              <h6 class="font-weight-light">Sign in to continue.</h6>-->
+              <form class="pt-3" method="post" action="{% url 'Adminlogin' %}" name="myform" onsubmit="return myfunction()">
+                {% csrf_token %}
+                <div class="form-group">
+                  <input type="text" class="form-control form-control-lg"  placeholder="Username" name="uname">
+                </div>
+                <div class="form-group">
+                  <input type="password" class="form-control form-control-lg" id="exampleInputPassword1" placeholder="Password" name="pass">
+                </div>
+                <div class="mt-3">
+                  <button class="btn btn-block btn-info btn-lg font-weight-medium auth-form-btn">SIGN IN</button>
+                </div>
+<!--                <div class="my-2 d-flex justify-content-between align-items-center">-->
+<!--                  <div class="form-check">-->
+<!--                    <label class="form-check-label text-muted">-->
+<!--                      <input type="checkbox" class="form-check-input">-->
+<!--                      Keep me signed in-->
+<!--                    </label>-->
+<!--                  </div>-->
+<!--                  <a href="#" class="auth-link text-black">Forgot password?</a>-->
+<!--                </div>-->
+
+              </form>
+               <script>
+				function myfunction(){
+				y = document.myform.uname.value
+				z = document.myform.pass.value
+				if(y==null || y==""){
+				alert("Username can't be blank")
+				return false;
+				}
+				else if(z==null || z==""){
+				alert("Password can't be blank")
+				return false;
+				}
+				}
+			</script>
+       <style>
+    *,
+*:before,
+*:after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', Helvetica, Arial, sans-serif;
+    background: white;
+    background-image: url({% static 'homestyle/images/paint.jpg.jpg' %});
+    background-size: 4900px;
+}
+
+</style>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- content-wrapper ends -->
+    </div>
+    <!-- page-body-wrapper ends -->
+  </div>
+
+  <!-- container-scroller -->
+  <!-- base:js -->
+  <script src="{% static 'adminstyle/vendors/js/vendor.bundle.base.js' %}"></script>
+  <!-- endinject -->
+  <!-- inject:js -->
+  <script src="{% static 'adminstyle/js/off-canvas.js' %}"></script>
+  <script src="{% static 'adminstyle/js/hoverable-collapse.js' %}"></script>
+  <script src="{% static 'adminstyle/js/template.js' %}"></script>
+  <script src="{% static 'adminstyle/js/settings.js' %}"></script>
+  <script src="{% static 'adminstyle/js/todolist.js' %}"></script>
+  <!-- endinject -->
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% if messages %}
+    {% for i in messages %}
+        {% if i.tags == 'warning' %}
+            <script>
+                swal('{{i}}', '', 'warning')
+            </script>
+        {% elif i.tags == 'error' %}
+            <script>
+                swal('{{i}}', '', 'error')
+            </script>
+        {% elif i.tags == 'success' %}
+            <script>
+                swal('{{i}}', '', 'success')
+            </script>
+        {% else %}
+            <script>
+                swal('{{i}}', '', 'info')
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+</body>
+
+</html>

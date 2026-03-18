@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+{% extends 'index.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+     <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Display Category</h4>
+                  <p class="card-description">
+                    Add new <code class="text-info">Available categories are shown below</code>
+                  </p>
+                  <div class="table-responsive">
+                    <table class="table table-striped">
+                      <thead>
+                      <tr>
+                        <th>Category Name</th>
+                        <th>Description</th>
+                        <th>Image</th>
+                        <th>Options</th>
+                      </tr>
+                      {% for i in cat %}
+                      </thead>
+                      <tbody>
+<!--                          <td class="py-1">-->
+<!--                            <img src="../../images/faces/face1.jpg" alt="image">-->
+<!--                          </td>-->
+
+                            <tr>
+                              <td>{{i.CategoryName}}</td>
+                              <td>{{i.Description}}</td>
+                              <td class="py-1">
+                                <img src="{{i.Image.url}}">
+                              </td>
+                                <td>
+                                    <a href="{% url 'edit_category' c_id=i.id %}">
+
+                                        <button type="submit" class="btn btn-inverse-info mr-2">Edit</button>
+                                    </a>
+                                    <a href="{% url 'delete_category' c_id=i.id %}">
+
+                                        <button type="submit" class="btn btn-inverse-danger mr-2">Delete</button>
+                                    </a>
+                                </td>
+                            </tr>
+                      {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% if messages %}
+    {% for i in messages %}
+        {% if i.tags == 'warning' %}
+            <script>
+                swal('{{i}}', '', 'warning')
+            </script>
+        {% elif i.tags == 'error' %}
+            <script>
+                swal('{{i}}', '', 'error')
+            </script>
+        {% elif i.tags == 'success' %}
+            <script>
+                swal('{{i}}', '', 'success')
+            </script>
+        {% else %}
+            <script>
+                swal('{{i}}', '', 'info')
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+</body>
+</html>
+{% endblock %}
